@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  Simply Savvy – AI-powered tech assistant website
+
+  This page presents a simple prototype for the "Simply Savvy" concept.  
+  Users can stream their camera, take a photo of their device and submit a description
+  of what they need help with.  The page then uses the OpenAI Chat Completions API to
+  request a step‑by‑step set of instructions.  All API calls occur directly from
+  the browser and require the user to provide their own API key.  
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simply Savvy Assistant</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Simply&nbsp;Savvy</h1>
+      <p class="tagline">Instructions&nbsp;made&nbsp;simple</p>
+    </header>
+
+    <main>
+      <!-- Introduction area with a call to action -->
+      <section id="intro">
+        <p>
+          Welcome to Simply Savvy, your personal AI‑powered technology assistant.
+          Show us your device, describe what you want to accomplish and we’ll
+          generate clear step‑by‑step instructions tailored to your situation.
+        </p>
+        <button id="startBtn">Start setup</button>
+      </section>
+
+      <!-- Assistant area becomes visible once the user starts the setup -->
+      <section id="assistant" class="hidden">
+        <h2>Show us your device</h2>
+        <div id="videoContainer">
+          <video id="video" autoplay playsinline></video>
+          <button id="captureBtn" type="button">Capture photo</button>
+        </div>
+        <canvas id="canvas" class="hidden"></canvas>
+
+        <div id="chatContainer">
+          <h2>Describe what you need help with</h2>
+          <div id="messages" aria-live="polite" aria-atomic="false"></div>
+          <label for="apiKey">OpenAI API key</label>
+          <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+
+          <label for="userInput">Your question</label>
+          <textarea
+            id="userInput"
+            rows="3"
+            placeholder="e.g. How do I connect this phone to Wi‑Fi?"
+          ></textarea>
+          <button id="sendBtn" type="button">Get instructions</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Simply&nbsp;Savvy. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
